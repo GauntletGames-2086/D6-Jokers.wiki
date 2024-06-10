@@ -1,0 +1,1 @@
+Welcome to the D6 Jokers wiki!
