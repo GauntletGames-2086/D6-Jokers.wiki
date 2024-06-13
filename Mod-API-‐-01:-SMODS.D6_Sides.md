@@ -14,20 +14,20 @@
 	label = "Chips" --Shown as name in tooltip and collections menu
 }
 ```
-- `atlas = "atlas_key"`: The atlas of the D6 Side. Included as due to how D6 Side injection works the game will default to the sticker atlas instead of a D6 Side atlas. Will try to fix later. 
 
 ## Additional Parameters
 - `config = {}`: Where variables are stored. 
-- `pos = {x=0, y=0}`: Position of the D6 Side atlas when appearing in joker descriptions. This should be set to where the die face in the 1st position would be, and all other positions of the die are to the left clockwise. Refer to the sprite atlases used in this mod for reference. 
-- `icon_pos = {x=0, y=0}`: The position of the D6 Side icon. Used in collection and tooltips. 
-  - Note that custom icon atlases are NOT supported yet. The game will always use the main mod `d6_side_icons` atlas. 
+- `atlas = "atlas_key"`: The atlas of the D6 Side. Always defaults to `d6_side_nothing` if not defined. 
+- `pos = {x=0, y=0}`: Position of the D6 Side atlas when appearing in joker descriptions. This should be set to where the die face in the 1st position would be, and all other positions of the die are to the left clockwise. Refer to the sprite atlases used or the `d6_side_atlas_default` texture in the assets folder. 
+- `icon_atlas = "d6_side_icons"`: The atlas for the icon. Used in collection and tooltips. 
+- `icon_pos = {x=0, y=0}`: The position of the D6 Side icon on either the default atlas or . 
 - `upgrade = "chips_plus_side"`: The key of the D6 Side that this side will upgrade to. 
 - `order = 1`: The order of the D6 Side in the collections menu and in the tooltips. 
 
 ## API Functions
 - Methods: 
   - `SMODS.D6_Side.reverse_lookup_name[<D6 Side name>]`: Returns the key from the name of the D6 Side (set to the D6 Side's `self.loc_txt.label` text). 
-  - `SMODS.D6_Side.get_obj(key)`: Returns the SMODS.D6_Side object
+  - `SMODS.D6_Side.get_obj(key)`: Returns the SMODS.D6_Side object from the key
   - `SMODS.D6_Side.get_die_info(context, die_side_key, card, ignore_debuff)`: Returns info about active D6 sides. 
     - `context = "left", card = card, ignore_debuff = nil/true`: Returns the D6 Side object to the left of specified card. 
     - `context = "count", die_side_key = <D6 Side key>, ignore_debuff = nil/true`: Returns list of all D6 Sides active that match the specified key. 
