@@ -15,9 +15,10 @@
 }
 ```
 ## Additional Parameters
-- All of the optional parameters provided by `SMODS.Joker`. Note that 
+- All of the optional parameters provided by `SMODS.Joker`. 
 - `upgrade = "basic_die"`: The key of the die that this D6 Joker will upgrade to when an upgrade effect is used. 
 - `impure = false`: Is the die an "Impure" die. 
+- `omit_d6_sides_desc = false`: Removes the descriptions of the D6 Side. 
 ## API Functions
 Same as provided to `SMODS.Joker`. Two notes about them: 
 1. `SMODS.D6_Joker` uses alot of the functions provided to `SMODS.Jokers` for triggering D6 Sides. If your die also uses them, make sure to call that function in `SMODS.D6_Joker` before or after to let D6 sides using those methods still work. This is especially important for `loc_vars`. 
